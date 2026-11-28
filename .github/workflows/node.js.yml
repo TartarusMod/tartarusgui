@@ -36,13 +36,7 @@ jobs:
         env:
           NODE_ENV: production
           ROUTING_STYLE: hash
-
-      - name: Replace green flag assets (post-build patch)
-        run: |
-          curl -L https://cattymod.app/assets/green-flag.svg -o /tmp/green-flag.svg
-          find ./build -type f -name "green-flag*.svg" -exec cp /tmp/green-flag.svg {} \;
-          rm /tmp/green-flag.svg
-
+          
       - name: Fix artifact permissions
         run: chmod -R +rwx ./build/
 
