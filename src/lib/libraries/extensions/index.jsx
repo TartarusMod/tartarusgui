@@ -53,7 +53,6 @@ import twIcon from './tw/tw.svg';
 import customExtensionIcon from './custom/custom.svg';
 import returnIcon from './custom/return.svg';
 import galleryIcon from './gallery/gallery.svg';
-import cattyModGalleryIcon from './cattymod/library.svg';
 import {APP_NAME} from '../../brand';
 
 export default [
@@ -383,16 +382,6 @@ export default [
         incompatibleWithScratch: true,
         featured: true
     },
-    
-    {
-    name: 'CattyMod Extension Gallery',
-    href: 'https://cattymod.app/extensions',
-    extensionId: 'cattymod_gallery',
-    iconURL: cattyModGalleryIcon,
-    description: 'Browse and load extensions made for CattyMod.',
-    tags: ['cattymod'],
-    featured: true
-    },
     {
         name: (
             <FormattedMessage
@@ -414,7 +403,7 @@ export default [
             />
         ),
         incompatibleWithScratch: true,
-        tags: ['cattymod'],
+        tags: ['tw'],
         featured: true
     },
     {
@@ -434,26 +423,16 @@ export default [
                 id="tw.customExtension.description"
             />
         ),
-        tags: ['cattymod'],
+        tags: ['tw'],
         featured: true
         // Not marked as incompatible with Scratch so that clicking on it doesn't show a prompt
-    },
-    {
-    name: 'Modals',
-    extensionId: 'cattymod_modals',
-    extensionURL: 'https://cattymod.app/extensions/modals.js',
-    iconURL: 'https://cattymod.app/extensions/modals.svg',
-    description: 'Create Scratch-style popup windows with titles, text, buttons, and embedded web pages.',
-    tags: ['cattymod'],        
-    incompatibleWithScratch: true,
-    featured: true
     }
 ];
 
 export const galleryLoading = {
     name: (
         <FormattedMessage
-            defaultMessage="TurboWarp Extension Gallery"
+            defaultMessage="{APP_NAME} Extension Gallery"
             description="Name of extensions.turbowarp.org in extension library"
             id="tw.extensionGallery.name"
             values={{
@@ -479,7 +458,7 @@ export const galleryLoading = {
 export const galleryMore = {
     name: (
         <FormattedMessage
-            defaultMessage="TurboWarp Extension Gallery"
+            defaultMessage="{APP_NAME} Extension Gallery"
             description="Name of extensions.turbowarp.org in extension library"
             id="tw.extensionGallery.name"
             values={{
@@ -505,7 +484,7 @@ export const galleryMore = {
 export const galleryError = {
     name: (
         <FormattedMessage
-            defaultMessage="TurboWarp Extension Gallery"
+            defaultMessage="{APP_NAME} Extension Gallery"
             description="Name of extensions.turbowarp.org in extension library"
             id="tw.extensionGallery.name"
             values={{
