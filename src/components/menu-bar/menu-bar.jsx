@@ -215,6 +215,7 @@ class MenuBar extends React.Component {
             'handleClickSeeInside',
             'handleClickNew',
             'handleClickNewWindow',
+            'handleClickNewTab',
             'handleClickRemix',
             'handleClickSave',
             'handleClickSaveAsCopy',
@@ -253,6 +254,11 @@ class MenuBar extends React.Component {
     }
     handleClickNewWindow () {
         this.props.onClickNewWindow();
+        this.props.onRequestCloseFile();
+    }
+    handleClickNewTab () {
+        window.location.href = '/tabs';
+        window.dispatchEvent(new PopStateEvent('popstate'));
         this.props.onRequestCloseFile();
     }
     handleClickRemix () {
@@ -387,9 +393,18 @@ class MenuBar extends React.Component {
         }
         }
     }
-    handleClickSeeInside () {
-        this.props.onClickSeeInside();
+handleClickSeeInside () {
+    this.props.onClickSeeInside();
+
+    if (window.location.pathname !== '/editor') {
+        window.history.pushState(
+    {},
+    '',
+    `/editor${window.location.search}${window.location.hash}`
+);
+        window.dispatchEvent(new PopStateEvent('popstate'));
     }
+}
     buildAboutMenu (onClickAbout) {
         if (!onClickAbout) {
             // hide the button
@@ -516,14 +531,14 @@ class MenuBar extends React.Component {
                                     place={this.props.isRtl ? 'left' : 'right'}
                                 >
                                     <MenuSection>
-                                        <MenuItemLink href="https://scratch.mit.edu/users/GarboMuffin/#comments">
+                                        <MenuItemLink href="https://scratch.mit.edu/projects/1335032585/">
                                             <FormattedMessage
                                                 defaultMessage="Some scripts encountered errors."
                                                 description="Link in error menu"
                                                 id="tw.menuBar.reportError1"
                                             />
                                         </MenuItemLink>
-                                        <MenuItemLink href="https://scratch.mit.edu/users/GarboMuffin/#comments">
+                                        <MenuItemLink href="https://scratch.mit.edu/projects/1335032585/">
                                             <FormattedMessage
                                                 defaultMessage="This is a bug. Please report it."
                                                 description="Link in error menu"
@@ -610,6 +625,12 @@ class MenuBar extends React.Component {
                                             />
                                         </MenuItem>
                                     )}
+                                    <MenuItem
+    isRtl={this.props.isRtl}
+    onClick={this.handleClickNewTab}
+>
+    New Tab
+</MenuItem>
                                     {(this.props.canSave || this.props.canCreateCopy || this.props.canRemix) && (
                                         <MenuSection>
                                             {this.props.canSave && (
@@ -982,6 +1003,8 @@ class MenuBar extends React.Component {
                             {remixButton}
                         </div>
                     )}
+                    
+                    {!(window.parent !== window && window.location.pathname.includes('editor')) && (
                     <div className={classNames(styles.menuBarItem, styles.communityButtonWrapper)}>
                         {this.props.enableCommunity ? (
                             (this.props.isShowingProject || this.props.isUpdating) && (
@@ -1011,11 +1034,12 @@ class MenuBar extends React.Component {
                             />
                         ) : []))}
                     </div>
+                )}
                     {/* tw: add a feedback button */}
                     <div className={styles.menuBarItem}>
                         <a
                             className={styles.feedbackLink}
-                            href="https://scratch.mit.edu/users/GarboMuffin/#comments"
+                            href="https://scratch.mit.edu/projects/1335032585/"
                             rel="noopener noreferrer"
                             target="_blank"
                         >
@@ -1228,8 +1252,18 @@ const mapDispatchToProps = dispatch => ({
     onClickRemix: () => dispatch(remixProject()),
     onClickSave: () => dispatch(manualUpdateProject()),
     onClickSaveAsCopy: () => dispatch(saveProjectAsCopy()),
-    onSeeCommunity: () => dispatch(setPlayer(true)),
-    onSetTimeTravelMode: mode => dispatch(setTimeTravel(mode))
+onSeeCommunity: () => {
+    dispatch(setPlayer(true));
+
+    if (window.location.pathname !== '/') {
+        window.history.pushState(
+    {},
+    '',
+    `/${window.location.search}${window.location.hash}`
+);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    }
+},    onSetTimeTravelMode: mode => dispatch(setTimeTravel(mode))
 });
 
 export default compose(
