@@ -59,20 +59,34 @@ const Credits = () => (
                 {APP_NAME} Credits
             </h1>
         </header>
+
         <section>
             <p>
                 The {APP_NAME} project is made possible by the work of many volunteers.
             </p>
         </section>
+
+        <section>
+            <h2>Developers</h2>
+            <UserList users={UserData.developers} />
+        </section>
+
         {APP_NAME !== 'TurboWarp' && (
             // Be kind and considerate. Don't remove this :)
             <section>
-                <h2>TurboWarp</h2>
+                <h2>Forks, Code Usage and Assets</h2>
                 <p>
                     {APP_NAME} is based on <a href="https://turbowarp.org/">TurboWarp</a>.
                 </p>
+                <p>
+                    The extensions icon used in the editor is provided by <a href="https://lucide.dev/" target="_blank" rel="noreferrer">Lucide Icons</a> (licensed under the ISC License).
+                </p>
+                <p>
+                    Scratch Paint is forked from <a href="https://warp.mistium.com/">MistWarp</a>.
+                </p>
             </section>
         )}
+
         <section>
             <h2>Scratch</h2>
             <p>
@@ -84,22 +98,39 @@ const Credits = () => (
                 </a>
             </p>
         </section>
+
         <section>
             <h2>Contributors</h2>
             <UserList users={UserData.contributors} />
         </section>
+
         <section>
             <h2>Addons</h2>
             <UserList users={UserData.addonDevelopers} />
         </section>
+
         <section>
-            <h2>TurboWarp Extension Gallery</h2>
+            <h2>Extension Gallery</h2>
             <UserList users={UserData.extensionDevelopers} />
         </section>
+
         <section>
-            <h2>Documentation</h2>
+            <h2>TurboWarp's Documentation</h2>
             <UserList users={UserData.docs} />
         </section>
+
+        <section>
+            <h2>Lovable</h2>
+            <p>
+                TartarusMod's homepage was created using <a href="https://lovable.dev">Lovable</a> but is not endorsed by them in any way.
+            </p>
+        </section>
+        
+        <section>
+            <h2>Testers</h2>
+            <UserList users={UserData.testers} />
+        </section>
+
         <section>
             <h2>Translators</h2>
             <p>
@@ -107,6 +138,7 @@ const Credits = () => (
                 &mdash; far more than we could hope to list here.
             </p>
         </section>
+
         <section>
             <p>
                 <i>
