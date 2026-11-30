@@ -21,7 +21,7 @@ const GO_ICON_KEY = 'TartarusMod:goIcon';
 const GO_ICON_PLAY = 'play';
 const GO_ICON_GREEN_FLAG = 'greenflag';
 const TURBO_GREEN_FLAG = 'https://turbowarp.org/static/blocks-media/default/green-flag.svg';
-const CATTY_GREEN_FLAG = 'https://cattymod.app/assets/green-flag.svg';
+const CATTY_GREEN_FLAG = 'https://tartarusmod.github.io/assets/green-flag.svg';
 
 const SettingsMenu = ({
     canChangeLanguage,
