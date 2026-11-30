@@ -33,7 +33,6 @@ import ChangeUsername from '../../containers/tw-change-username.jsx';
 import CloudVariablesToggler from '../../containers/tw-cloud-toggler.jsx';
 import TWSaveStatus from './tw-save-status.jsx';
 import TWNews from './tw-news.jsx';
-import {loadCustomDefaultProject} from '../../lib/customDefaultProject.js';
 
 import {openTipsLibrary, openSettingsModal, openRestorePointModal} from '../../reducers/modals';
 import {setPlayer} from '../../reducers/mode';
@@ -239,39 +238,20 @@ class MenuBar extends React.Component {
         document.removeEventListener('keydown', this.handleKeyPress);
     }
     handleClickNew () {
-    const customDefaultProject = localStorage.getItem(
-        'TartarusMod:customDefaultProject'
-    );
-
-    if (customDefaultProject) {
-        loadCustomDefaultProject(this.props.vm)
-            .catch(e => {
-                console.error(
-                    '❌ Failed to load custom default project:',
-                    e
-                );
-            });
-
+        // if the project is dirty, and user owns the project, we will autosave.
+        // but if they are not logged in and can't save, user should consider
+        // downloading or logging in first.
+        // Note that if user is logged in and editing someone else's project,
+        // they'll lose their work.
+        const readyToReplaceProject = this.props.confirmReadyToReplaceProject(
+            this.props.intl.formatMessage(sharedMessages.replaceProjectWarning)
+        );
         this.props.onRequestCloseFile();
-        return;
+        if (readyToReplaceProject) {
+            this.props.onClickNew(this.props.canSave && this.props.canCreateNew);
+        }
+        this.props.onRequestCloseFile();
     }
-
-    // if the project is dirty, and user owns the project, we will autosave.
-    // but if they are not logged in and can't save, user should consider
-    // downloading or logging in first.
-    // Note that if user is logged in and editing someone else's project,
-    // they'll lose their work.
-    const readyToReplaceProject = this.props.confirmReadyToReplaceProject(
-        this.props.intl.formatMessage(sharedMessages.replaceProjectWarning)
-    );
-
-    this.props.onRequestCloseFile();
-    if (readyToReplaceProject) {
-        this.props.onClickNew(this.props.canSave && this.props.canCreateNew);
-    }
-
-    this.props.onRequestCloseFile();
-}
     handleClickNewWindow () {
         this.props.onClickNewWindow();
         this.props.onRequestCloseFile();
@@ -475,8 +455,6 @@ handleClickSeeInside () {
         };
     }
     render () {
-        const isEmbeddedEditor = window.parent !== window;
-        
         const saveNowMessage = (
             <FormattedMessage
                 defaultMessage="Save now"
@@ -647,14 +625,12 @@ handleClickSeeInside () {
                                             />
                                         </MenuItem>
                                     )}
-{!isEmbeddedEditor && (
-    <MenuItem
-        isRtl={this.props.isRtl}
-        onClick={this.handleClickNewTab}
-    >
-        New Tab
-    </MenuItem>
-)}
+                                    <MenuItem
+    isRtl={this.props.isRtl}
+    onClick={this.handleClickNewTab}
+>
+    New Tab
+</MenuItem>
                                     {(this.props.canSave || this.props.canCreateCopy || this.props.canRemix) && (
                                         <MenuSection>
                                             {this.props.canSave && (
@@ -1028,8 +1004,7 @@ handleClickSeeInside () {
                         </div>
                     )}
                     
-                    {!(window.parent !== window &&
-  !new URLSearchParams(window.location.search).has("showprojectpage")) && (
+                    {!(window.parent !== window && window.location.pathname.includes('editor')) && (
                     <div className={classNames(styles.menuBarItem, styles.communityButtonWrapper)}>
                         {this.props.enableCommunity ? (
                             (this.props.isShowingProject || this.props.isUpdating) && (
