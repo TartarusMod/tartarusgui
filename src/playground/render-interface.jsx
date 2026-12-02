@@ -30,7 +30,6 @@ import TWPackagerIntegrationHOC from '../lib/tw-packager-integration-hoc.jsx';
 import SettingsStore from '../addons/settings-store-singleton';
 import '../lib/tw-fix-history-api';
 import GUI from './render-gui.jsx';
-import MobileControls from '../components/mobile-controls/mobile-controls.jsx';
 import MenuBar from '../components/menu-bar/menu-bar.jsx';
 import ProjectInput from '../components/tw-project-input/project-input.jsx';
 import FeaturedProjects from '../components/tw-featured-projects/featured-projects.jsx';
@@ -47,10 +46,7 @@ import {APP_NAME} from '../lib/brand.js';
 
 import styles from './interface.css';
 
-const isEmbedded = window.parent !== window;
-const isEditor = window.location.pathname.includes('editor');
-
-const isInvalidEmbed = false;
+const isInvalidEmbed = window.parent !== window;
 
 const handleClickAddonSettings = addonId => {
     // addonId might be a string of the addon to focus on, undefined, or an event (treat like undefined)
@@ -93,7 +89,7 @@ const Footer = () => (
                 <FormattedMessage
                     // eslint-disable-next-line max-len
                     defaultMessage="{APP_NAME} is not affiliated with Scratch, the Scratch Team, or the Scratch Foundation."
-                    description="Disclaimer that TartarusMod is not connected to Scratch"
+                    description="Disclaimer that TurboWarp is not connected to Scratch"
                     id="tw.footer.disclaimer"
                     values={{
                         APP_NAME
@@ -123,11 +119,7 @@ const Footer = () => (
 
             <div className={styles.footerColumns}>
                 <div className={styles.footerSection}>
-                    <a
-                        href="credits.html"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href="credits.html">
                         <FormattedMessage
                             defaultMessage="Credits"
                             description="Credits link in footer"
@@ -135,91 +127,53 @@ const Footer = () => (
                         />
                     </a>
                 </div>
-
                 <div className={styles.footerSection}>
-                    <a
-                        href="https://TartarusMod.github.io/tartarusgui/#1334179304"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
-                        {'Idea Generator'}
+                    <a href="https://desktop.turbowarp.org/">
+                        {/* Do not translate */}
+                        {'TurboWarp Desktop'}
                     </a>
-
-                    <a
-                        href="https://TartarusMod.github.io/docs"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
-                        {'TartarusMod Docs'}
+                    <a href="https://packager.turbowarp.org/">
+                        {/* Do not translate */}
+                        {'TurboWarp Packager'}
                     </a>
-
-                    <a
-                        href="https://TartarusMod.github.io"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href="https://docs.turbowarp.org/embedding">
                         <FormattedMessage
-                            defaultMessage="Homepage"
-                            description="Go to the homepage"
+                            defaultMessage="Embedding"
+                            description="Link in footer to embedding documentation for embedding link"
                             id="tw.footer.embed"
                         />
                     </a>
-
-                    <a
-                        href="https://tartarusmod.github.io/scratch2"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href="https://docs.turbowarp.org/url-parameters">
                         <FormattedMessage
-                            defaultMessage="Scratch 2 Legacy"
-                            description="Run Scratch 2 anytime, anywhere!"
+                            defaultMessage="URL Parameters"
+                            description="Link in footer to URL parameters documentation"
                             id="tw.footer.parameters"
                         />
                     </a>
-
-                    <a
-                        href="https://TartarusMod.github.io/desktop"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href="https://docs.turbowarp.org/">
                         <FormattedMessage
-                            defaultMessage="Desktop"
-                            description="Run TartarusMod Offline"
+                            defaultMessage="Documentation"
+                            description="Link in footer to additional documentation"
                             id="tw.footer.documentation"
                         />
                     </a>
                 </div>
-
                 <div className={styles.footerSection}>
-                    <a
-                        href="https://scratch.mit.edu/projects/1335032585/"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href="https://scratch.mit.edu/users/GarboMuffin/#comments">
                         <FormattedMessage
                             defaultMessage="Feedback & Bugs"
                             description="Link to feedback/bugs page"
                             id="tw.feedback"
                         />
                     </a>
-
-                    <a
-                        href="https://github.com/TartarusMod/"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href="https://github.com/TurboWarp/">
                         <FormattedMessage
                             defaultMessage="Source Code"
                             description="Link to source code"
                             id="tw.code"
                         />
                     </a>
-
-                    <a
-                        href="privacy.html"
-                        target={isEmbedded ? '_blank' : undefined}
-                        rel={isEmbedded ? 'noopener noreferrer' : undefined}
-                    >
+                    <a href="privacy.html">
                         <FormattedMessage
                             defaultMessage="Privacy Policy"
                             description="Link to privacy policy"
@@ -296,21 +250,14 @@ class Interface extends React.Component {
                         width: `${Math.max(480, props.customStageSize.width) + 2}px`
                     }) : null}
                 >
-                   <GUI
-    onClickAddonSettings={handleClickAddonSettings}
-    onUpdateProjectTitle={this.handleUpdateProjectTitle}
-    backpackVisible
-    backpackHost="_local_"
-    {...props}
-/>
-
-{isFullScreen &&
-    props.vm &&
-    !isLoading &&
-    (localStorage.getItem('TartarusMod:mobileTouchControls') === null ||
-     localStorage.getItem('TartarusMod:mobileTouchControls') === 'true') && (
-        <MobileControls vm={props.vm} />
-    )} {isHomepage ? (
+                    <GUI
+                        onClickAddonSettings={handleClickAddonSettings}
+                        onUpdateProjectTitle={this.handleUpdateProjectTitle}
+                        backpackVisible
+                        backpackHost="_local_"
+                        {...props}
+                    />
+                    {isHomepage ? (
                         <React.Fragment>
                             {isBrowserSupported() ? null : (
                                 <BrowserModal isRtl={isRtl} />
@@ -318,54 +265,6 @@ class Interface extends React.Component {
                             <div className={styles.section}>
                                 <ProjectInput />
                             </div>
-                            {(
-                                // eslint-disable-next-line max-len
-                                description.instructions === 'unshared' || description.credits === 'unshared'
-                            ) && (
-                                <div className={classNames(styles.infobox, styles.unsharedUpdate)}>
-                                    <p>
-                                        <FormattedMessage
-                                            defaultMessage="Unshared projects are no longer visible."
-                                            description="Appears on unshared projects"
-                                            id="tw.unshared2.1"
-                                        />
-                                    </p>
-                                    <p>
-                                        <FormattedMessage
-                                            defaultMessage="For more information, visit: {link}"
-                                            description="Appears on unshared projects"
-                                            id="tw.unshared.2"
-                                            values={{
-                                                link: (
-                                                    <a
-                                                        href="https://TartarusMod.github.io/docs/unshared-projects"
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                    >
-                                                        {'https://TartarusMod.github.io/docs/unshared-projects'}
-                                                    </a>
-                                                )
-                                            }}
-                                        />
-                                    </p>
-                                    <p>
-                                        <FormattedMessage
-                                            // eslint-disable-next-line max-len
-                                            defaultMessage="If the project was shared recently, this message may appear incorrectly for a few minutes."
-                                            description="Appears on unshared projects"
-                                            id="tw.unshared.cache"
-                                        />
-                                    </p>
-                                    <p>
-                                        <FormattedMessage
-                                            // eslint-disable-next-line max-len
-                                            defaultMessage="If this project is actually shared, please report a bug."
-                                            description="Appears on unshared projects"
-                                            id="tw.unshared.bug"
-                                        />
-                                    </p>
-                                </div>
-                            )}
                             {hasCloudVariables && projectId !== '0' && (
                                 <div className={styles.section}>
                                     <CloudVariableBadge />
@@ -394,7 +293,7 @@ class Interface extends React.Component {
                                 </p>
                             </div>
                             <div className={styles.section}>
-                                <FeaturedProjects studio="51500179" />
+                                <FeaturedProjects studio="27205657" />
                             </div>
                         </React.Fragment>
                     ) : null}
